@@ -250,3 +250,6 @@ Planária (corpo cortável/regenerável), lâmina descendo, flash de corte, linh
 
 ## 28/11/2026 (rodada diária) — NÃO PRODUZIU vídeo (6º dia seguido)
 - ElevenLabs continua "precisa reconectar" (conector não carrega na sessão). Sem voz → sem vídeo. Usuário avisado. Roteiro do mapa de Mercator (roteiros/2026-11-24_mapa_mercator.txt) segue pronto.
+
+## 29/11/2026 (rodada diária) — NÃO PRODUZIU vídeo (7º dia seguido)
+- ElevenLabs continua "precisa reconectar" (conector não carrega na sessão). Sem voz → sem vídeo. Usuário avisado. Roteiro do mapa de Mercator (roteiros/2026-11-24_mapa_mercator.txt) segue pronto.
