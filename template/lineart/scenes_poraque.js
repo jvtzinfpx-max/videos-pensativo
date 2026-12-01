@@ -1,0 +1,30 @@
+// ===== Kit: poraquê (peixe elétrico) =====
+const GOLD='#F2B53A',BLUE='#4DA6E8',GREEN='#5CC97A',EEL='#7E8F5A',RED='#E8604C',ROCK='#8A8A8A';
+function PC(d,p=1,sw=5,col=W,extra=''){if(p<=0)return '';return `<path d="${d}" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="${(1-clamp(p)).toFixed(4)}" stroke="${col}" fill="none" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" ${extra}/>`}
+function circ(r){return `M${r} 0 A${r} ${r} 0 1 1 ${-r} 0 A${r} ${r} 0 1 1 ${r} 0`}
+// eel: head at (0,0) facing right, body trails to the left with a wave. L length, th thickness
+function eelPath(t,L=360,A=16,sp=4,ph=0){let d='M0 0';const n=24;for(let i=1;i<=n;i++){const x=-L*i/n;const y=A*Math.sin(x/60*1+t*sp+ph)*(i/n);d+=` L${x.toFixed(1)} ${y.toFixed(1)}`}return d}
+function eel(t,{L=360,th=30,A=16,sp=4,ph=0,charge=0,glow=0,p=1}={}){const d=eelPath(t,L,A,sp,ph);let h='';
+  if(p<=0)return '';
+  h+=`<path d="${d}" stroke="${W}" stroke-width="${th+8}" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="${p}"/><path d="${d}" stroke="#0b0d08" stroke-width="${th}" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="${p}"/><path d="${d}" stroke="${EEL}" stroke-width="${th}" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="${(.45*p).toFixed(2)}"/>`;
+  if(charge>0)h+=`<path d="${d}" pathLength="1" stroke-dasharray="0 0.2 ${(0.8*charge).toFixed(3)} 1" stroke="${GOLD}" stroke-width="${th-8}" fill="none" stroke-linecap="round" opacity="${(.85).toFixed(2)}"/>`;
+  // fin underside
+  h+=`<path d="${d}" transform="translate(0 ${th/2+4})" stroke="${W}" stroke-width="2" stroke-dasharray="6 6" fill="none" opacity="${(.6*p).toFixed(2)}"/>`;
+  // head + eye
+  h+=`<ellipse cx="6" cy="0" rx="${th*.75}" ry="${th*.55}" fill="#0b0d08" stroke="${W}" stroke-width="4"/><circle cx="12" cy="-4" r="3.5" fill="${W}"/><path d="M${th*.7} 4 L${th*.2} 6" stroke="${W}" stroke-width="2.5"/>`;
+  if(glow>0){for(let i=0;i<6;i++){const a=i*Math.PI/3+t*3;const r=th+14+8*Math.sin(t*20+i);h+=`<path d="M${(Math.cos(a)*r*.6).toFixed(1)} ${(Math.sin(a)*r*.6).toFixed(1)} L${(Math.cos(a)*r).toFixed(1)} ${(Math.sin(a)*r).toFixed(1)}" stroke="${GOLD}" stroke-width="4" stroke-linecap="round" opacity="${glow.toFixed(2)}"/>`}}
+  return h}
+function waterSurface(t,x0,x1,y,p=1,amp=7){let d=`M${x0} ${y}`;const n=Math.round((x1-x0)/40);for(let i=0;i<n;i++){const xa=x0+i*40;d+=` Q${xa+10} ${(y-amp*Math.sin(t*2+i)).toFixed(1)} ${xa+20} ${y} T${xa+40} ${y}`}return `<rect x="${x0}" y="${y}" width="${x1-x0}" height="800" fill="${BLUE}" opacity=".07"/>`+PC(d,p,4,BLUE)}
+function spark(t,a,r=40){if(a<=0)return '';let h='';for(let i=0;i<8;i++){const an=i*Math.PI/4+t*2;const rr=r*(.8+.4*Math.sin(t*30+i));h+=`<path d="M${(Math.cos(an)*rr*.4).toFixed(1)} ${(Math.sin(an)*rr*.4).toFixed(1)} L${(Math.cos(an+.2)*rr*.7).toFixed(1)} ${(Math.sin(an+.2)*rr*.7).toFixed(1)} L${(Math.cos(an-.1)*rr).toFixed(1)} ${(Math.sin(an-.1)*rr).toFixed(1)}" stroke="${GOLD}" stroke-width="4" fill="none" stroke-linecap="round" opacity="${a.toFixed(2)}"/>`}return h}
+function boltG(s=1){return `<g transform="scale(${s})"><path d="M8 -36 L-16 4 L0 4 L-8 36 L18 -6 L2 -6 Z" fill="${GOLD}" fill-opacity=".35" stroke="${GOLD}" stroke-width="4" stroke-linejoin="round"/></g>`}
+// Brazilian outlet (hexagon-ish with 3 holes)
+function outletBR(p=1){return PC('M-50 -60 L50 -60 Q64 -60 64 -46 L64 46 Q64 60 50 60 L-50 60 Q-64 60 -64 46 L-64 -46 Q-64 -60 -50 -60 Z',p,5)+PC(circ(40),seg(p,.3,1),4)+(p>.7?`<circle cx="-16" cy="6" r="6" fill="${W}"/><circle cx="16" cy="6" r="6" fill="${W}"/><circle cx="0" cy="-16" r="6" fill="${W}"/>`:'')}
+function vbar(lbl,val,maxv,p,col,H=300){const hh=H*clamp(val/maxv)*p;return `<rect x="-44" y="${(-hh).toFixed(1)}" width="88" height="${hh.toFixed(1)}" rx="6" fill="${col}" opacity=".3"/><rect x="-44" y="${(-hh).toFixed(1)}" width="88" height="${hh.toFixed(1)}" rx="6" fill="none" stroke="${col}" stroke-width="4"/>`+T(0,34,lbl,16,{w:800,ls:3,filt:''})+(p>.9?T(0,-hh-16,Math.round(val)+' V',22,{w:900,ls:2,col,filt:''}):'')}
+function snake(t,p=1){let d='M0 0';for(let i=1;i<=20;i++){const x=-i*14;d+=` L${x} ${(14*Math.sin(i*.7+t*3)).toFixed(1)}`}return PC(d,p,10,'#9a9a9a')+`<ellipse cx="6" cy="0" rx="16" ry="11" fill="#050505" stroke="#9a9a9a" stroke-width="4" opacity="${p}"/><path d="M20 0 L34 -4 M20 0 L34 4" stroke="${RED}" stroke-width="2.5" opacity="${p}"/>`}
+// stacked cells (electrocytes)
+function cells(t,p=1,fire=0){let h='';for(let i=0;i<6;i++){const y=-150+i*52;const k=seg(p,i*.1,i*.1+.4);if(k<=0)continue;const on=fire>0;h+=`<g opacity="${k}"><rect x="-90" y="${y}" width="180" height="40" rx="8" fill="${on?GOLD:'#050505'}" fill-opacity="${on?(.25+.25*fire).toFixed(2):1}" stroke="${on?GOLD:W}" stroke-width="4"/>`+T(-66,y+28,'−',24,{w:900,ls:0,filt:'',col:on?GOLD:W})+T(66,y+28,'+',24,{w:900,ls:0,filt:'',col:on?GOLD:W})+'</g>'}return h}
+function clock10(t,p=1,ang=0){return PC(circ(56),p,5)+(p>.6?`<path d="M0 0 L${(Math.sin(ang)*42).toFixed(1)} ${(-Math.cos(ang)*42).toFixed(1)}" ${LS} stroke-width="5"/><circle r="6" fill="${W}"/>`+T(0,90,'10 MIN',20,{w:900,ls:3,filt:''}):'')}
+function bubbles(t,a,x=0,y=0){if(a<=0)return '';let h='';for(let i=0;i<5;i++){const q=((t*.9+i*.2)%1);h+=`<circle cx="${(x+Math.sin(i*3+t*3)*8).toFixed(1)}" cy="${(y-q*120).toFixed(1)}" r="${4+i%3*2}" stroke="${BLUE}" stroke-width="2.5" fill="none" opacity="${(a*(1-q)).toFixed(2)}"/>`}return h}
+function rock(w=120,h=70){return `<path d="M${-w/2} 0 Q${-w/2+6} ${-h} 0 ${-h} Q${w/2-4} ${-h+6} ${w/2} 0 Z" fill="${ROCK}" fill-opacity=".15" stroke="${ROCK}" stroke-width="4"/>`}
+function fishMini(col=W){return `<path d="M-14 0 Q0 -9 14 0 Q0 9 -14 0 Z M-14 0 L-22 -7 L-22 7 Z" fill="${col}" fill-opacity=".25" stroke="${col}" stroke-width="2.5" stroke-linejoin="round"/>`}
+function warnTri(p=1){return PC('M0 -60 L56 40 L-56 40 Z',p,6,GOLD)+(p>.6?`<path d="M0 -24 L0 8" stroke="${GOLD}" stroke-width="7" stroke-linecap="round"/><circle cy="24" r="5" fill="${GOLD}"/>`:'')}
