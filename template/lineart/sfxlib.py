@@ -368,3 +368,20 @@ LIB = {k: v() for k, v in dict(pop=pop, click=click, whoosh=whoosh, ding=ding, c
 LEVEL = dict(pop=.30, click=.35, whoosh=.22, ding=.30, coin=.32, chaching=.42, error=.32, drop=.40, steps=.35, ticks=.18,
              riser=.30, door=.35, dial=.28, stamp=.45, trap=.45, fall=.35, poof=.35, sparkle=.25, marker=.25, applause=.25, swirl=.22, belt=.25, paper=.35, clock=.30, sad=.35, rumble=.22, hit=.45, riser2=.35, boom=.5, shield=.35, firework=.35, notif=0.28, crowd=0.22, coinstream=0.25, coinbag=0.35, paperdrop=0.35, fridge=0.4, tap=0.3, trapset=0.35, snap=0.5, shopbell=0.3, register=0.35, switch=0.4, vacuum=0.28, fallwhistle=0.3, thud=0.45, thudbig=0.5, creak=0.3, chalk=0.3, spotlight=0.4, neon=0.3, roulette=0.3, chips=0.4, lever=0.4, reels=0.32, smallwin=0.35, chain=0.4, bubble=0.3, fadeout=0.3, swallow=0.4, throwswoosh=0.3, binlid=0.4, notefl=0.3, stackmerge=0.35, dig=0.4, grow=0.35, timelapse=0.25, heartbeat=0.5, chairmove=0.3, chairsit=0.35, planewhoosh=0.3, buzz=0.45, glitch=0.35, rip=0.4, typing=0.35, keyjingle=0.35, ring=0.45, pickup=0.4, alarm=0.35, safe=0.45, flip=0.4, cage=0.5, scan=0.3, beep=0.35, lock=0.5, clockfast=0.35, stampsoft=0.4, pageflip=0.35, birds=0.2, crumble=0.35, drill=0.35, fan=0.25, gasp=0.3, gavel=0.5, pulley=0.35, vaultdoor=0.45)
 
+
+# ===== meteoros =====
+def meteor():
+    n=int(SR*.5); x=rng.standard_normal(n); out=np.zeros(n)
+    for i in range(0,n,512):
+        f=5000-4200*(i/n); out[i:i+512]=bp(x[i:i+512],f*.7,min(f*1.3,20000))
+    e=np.sin(np.linspace(0,np.pi,n))**1.5*np.exp(-np.linspace(0,2,n))
+    return out*e*1.3
+def fire():
+    n=int(SR*.9); x=rng.standard_normal(n)
+    cr=np.zeros(n); idx=rng.integers(0,n,60); cr[idx]=rng.uniform(.3,1,60)
+    body=lp(x,1400)*np.sin(np.linspace(0,np.pi,n))*0.6
+    return add(body, hp(cr,2500)*0.9, np.sin(2*np.pi*np.linspace(110,60,n)*t(.9))*np.exp(-t(.9)*4)*0.5)
+def crack():
+    return add(snap()*0.9, np.pad(snap()*0.6,(int(SR*.07),0)), np.pad(crumble()*0.5,(int(SR*.05),0)))
+LIB.update(meteor=meteor(), fire=fire(), crack=crack())
+LEVEL.update(meteor=.30, fire=.40, crack=.45)
