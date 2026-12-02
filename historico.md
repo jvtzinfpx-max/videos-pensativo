@@ -349,3 +349,13 @@ Régua de altura com marcas 1,50–1,90, calça curta azul, bolas de loteria dou
 
 ### Objetos/ambientes usados neste vídeo (acrescentar à lista JÁ USADOS)
 Prédio de banco com frontão e 4 colunas, placa do banco girando, cartão de investimento dourado, escudo FGC verde, gráfico com foguete, jatinho particular, estrela dourada, boné PF, luzes de viatura, algemas, carimbo FECHADO vermelho, caixas tracejadas com "?", grade de cela, documento com carimbo INDICIADO, ampulheta dourada.
+
+## 02/12/2026 — Pensa comigo: e se você acordasse com R$ 1 bilhão na conta? (TEMA DO USUÁRIO, hipotético) — entregue ao usuário (ele decide se posta)
+| Data | Tema | Arquivo | Post | Melhorias aplicadas |
+|---|---|---|---|---|
+| 2026-12-02 | Notificação do banco "você recebeu R$ 1.000.000.000"; conta os 9 zeros, é real; quita a casa da mãe e as dívidas da família em 5 minutos; liga pro chefe "não vou mais trabalhar" e desliga; entra de chinelo numa loja e sai com o carro mais caro; dorme numa mansão de frente pro mar; compra jatinho, café em Paris e no outro dia almoço em Dubai, sem pedir permissão a ninguém; virada: o dinheiro não acaba, o rendimento paga milhões por mês; poderia comprar uma ilha, dar 1 milhão pra cada amigo e ainda sobrar; pergunta "primeira compra: o carro ou a mansão?" | um_bilhao.mp4 | NÃO POSTADO — entregue | Opção 1 escolhida pelo usuário (sonho sem freio, sem lição de moral). O usuário pediu "lavar dinheiro/sonegar"; combinado: hipotéticos podem ter o "você" sem regras, mas sem passo a passo de crime — este ficou no sonho. Banner de notificação do banco, cama + boneco acordando, celular com os zeros acendendo um a um, casa com carimbo QUITADA verde, contas DÍVIDA voando, relógio 5 MIN, celular + botão vermelho de desligar, chefe de gravata "MAS...", concessionária + chinelo azul + conversível dourado, mansão com janelas douradas + piscina + mar + lua, jatinho cruzando Torre Eiffel e torre de Dubai, barra SEU DINHEIRO que cai e volta a encher, moedas do RENDIMENTO, ilha com coqueiro, amigos recebendo saco R$ 1 MI. Render HQ. |
+- Legenda sugerida: "Pensa comigo: e se você acordasse com 1 bilhão na conta? 💸 #fyp #viral #bilionario #esevoce #dinheiro"
+- Revisão: 72,3 s (fala 71,1 s), 1080x1080 30 fps, -14,3 LUFS, true peak -2,3 dB. Código: template/lineart/scenes_bilhao.js + main_bilhao.js.
+
+### Objetos/ambientes usados neste vídeo (acrescentar à lista JÁ USADOS)
+Banner de notificação de app do banco, zeros acendendo no saldo, casa com carimbo QUITADA, contas DÍVIDA, botão de desligar vermelho, concessionária, chinelo, mansão com piscina, mar ondulando, Torre Eiffel, torre de Dubai, barra SEU DINHEIRO, ilha com coqueiro, saco de dinheiro R$ 1 MI.
