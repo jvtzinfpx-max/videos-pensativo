@@ -459,3 +459,7 @@ Volante da Mega-Sena (cabeçalho verde, grade 01–60, marcações douradas), bo
 
 ### Objetos/ambientes usados neste vídeo (acrescentar à lista JÁ USADOS)
 Mesa de ceia com toalha vermelha recortada, chester assado, pratos, árvore de Natal com bolinhas e estrela, bigode do tio, medalha do irmão, "KKKK", balões de fala com rabinho, medidor de EXPECTATIVA, celular gravando (REC), lojinhas com toldo listrado, padaria com pão, nota R$ 50, grade de 10 lojinhas, celular tocando com badge, salinha com placa SUA EMPRESA + porta, câmera no tripé, tela de chamada com estrela, família acendendo em dourado, caixa de completar a frase com cursor.
+
+## 06/12/2026 (rodada diária) — NÃO PRODUZIU vídeo: sem créditos de voz
+- O conector do ElevenLabs não apareceu nesta sessão (nem account_get_usage nem creative_generate_speech) e o último saldo registrado era ~100 caracteres (06/12, renova ~30/12) — um vídeo precisa de ~1.900. vidIQ com 1 crédito (renova 31/12), então também não dá voz alternativa nem outlier search. Sem voz → sem vídeo. Usuário avisado para recarregar ou conectar outra conta do ElevenLabs.
+- Próximo final (regra dos FINAIS VARIADOS) continua: NÃO usar completar a frase, "qual parte te surpreendeu mais" nem escolha entre 2.
