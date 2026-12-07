@@ -385,3 +385,22 @@ def crack():
     return add(snap()*0.9, np.pad(snap()*0.6,(int(SR*.07),0)), np.pad(crumble()*0.5,(int(SR*.05),0)))
 LIB.update(meteor=meteor(), fire=fire(), crack=crack())
 LEVEL.update(meteor=.30, fire=.40, crack=.45)
+
+# ===== alerta no celular (07/12) =====
+def siren():
+    tt=t(1.4); f=700+450*(0.5-0.5*np.cos(2*np.pi*tt/0.7))
+    s=np.sin(2*np.pi*np.cumsum(f)/SR)+0.3*np.sin(2*np.pi*np.cumsum(2*f)/SR)
+    return s*0.35*np.minimum(1,np.minimum(tt*10,(1.4-tt)*6))
+def gust():
+    n=int(SR*1.2); x=rng.standard_normal(n); e=np.sin(np.linspace(0,np.pi,n))**2
+    a=bp(x,300,1400)*0.5+bp(x,1400,3000)*0.15
+    return a*e*0.9
+def alertone():
+    out=np.zeros(int(SR*1.3))
+    for k in range(4):
+        a=tone_(1050 if k%2==0 else 850,0.22,0.2)*0.45; i=int(SR*k*0.28); out[i:i+len(a)]+=a
+    return out
+def treefall():
+    return add(crack()*0.8, np.pad(whoosh()*0.4,(int(SR*.1),0)), np.pad(thudbig()*0.9,(int(SR*.55),0)))
+LIB.update(siren=siren(), gust=gust(), alertone=alertone(), treefall=treefall())
+LEVEL.update(siren=.30, gust=.30, alertone=.32, treefall=.45)
