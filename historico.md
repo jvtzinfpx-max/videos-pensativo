@@ -488,3 +488,7 @@ Criado-mudo, celular com tela âmbar + triângulo de alerta, anéis de sinal, an
 
 ### Objetos/ambientes usados neste vídeo (acrescentar à lista JÁ USADOS)
 Número escrito na testa do boneco (cores por valor), espelho oval de pé com reflexo, boné azul, plaquinha do número por cima do boné, olho de "olhando", balcão de padaria com pães, chapéu de cozinheiro, carro esportivo dourado, gravata preta do chefe, linhas de grito, círculo R$ verde, elevador com portas e indicador, senhora de coque, hambúrguer, "+" verdes subindo, porta de casa, cabelo comprido da mãe, coração grande com 100, caixa de comentário "MEU ESPELHO: __".
+
+## 09/12/2026 (rodada diária) — NÃO PRODUZIU vídeo: sem créditos de voz
+- ElevenLabs (account_get_usage): 9.099 de 10.000 usados → só ~900 livres; um vídeo precisa de ~1.400 (margem ~1.900). Renova em 06/01/2027. vidIQ com 1 crédito (renova 31/12) — sem outlier search nem voz alternativa. Sem voz → sem vídeo; pesquisa de trend não feita para não gastar à toa. Usuário avisado para recarregar ou conectar outra conta do ElevenLabs.
+- Próximo final (regra dos FINAIS VARIADOS) continua: NÃO usar um número, frase de impacto nem completar a frase.
