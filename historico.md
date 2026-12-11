@@ -496,3 +496,7 @@ Número escrito na testa do boneco (cores por valor), espelho oval de pé com re
 ## 10/12/2026 (rodada diária) — NÃO PRODUZIU vídeo: sem créditos de voz (2º dia seguido)
 - ElevenLabs: 9.099 de 10.000 usados → ~900 livres (precisa ~1.400, margem ~1.900). Renova em 06/01/2027. Nada gasto; usuário avisado de novo para recarregar ou conectar outra conta.
 - Próximo final continua: NÃO usar um número, frase de impacto nem completar a frase.
+
+## 11/12/2026 (rodada diária) — NÃO PRODUZIU vídeo: sem créditos de voz (3º dia seguido)
+- ElevenLabs: 9.099 de 10.000 usados → ~900 livres (precisa ~1.400, margem ~1.900). Renova em 06/01/2027. vidIQ com 1 crédito (renova 31/12). Nada gasto; usuário avisado de novo para recarregar ou conectar outra conta.
+- Próximo final continua: NÃO usar um número, frase de impacto nem completar a frase.
