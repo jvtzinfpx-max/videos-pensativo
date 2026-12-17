@@ -512,3 +512,7 @@ Número escrito na testa do boneco (cores por valor), espelho oval de pé com re
 ## 15/12/2026 (rodada diária) — NÃO PRODUZIU vídeo: sem créditos de voz (6º dia seguido)
 - ElevenLabs: 9.961 de 10.000 usados → só 39 livres (precisa ~1.400, margem ~1.900). Renova em 06/01/2027. Nada gasto; usuário avisado de novo para recarregar ou conectar outra conta.
 - Próximo final continua: NÃO usar um número, frase de impacto nem completar a frase.
+
+## 17/12/2026 (rodada diária) — NÃO PRODUZIU vídeo: sem créditos de voz (7º dia seguido)
+- ElevenLabs (account_get_usage): 9.961 de 10.000 usados → só 39 livres (precisa ~1.400, margem ~1.900). Plano free, renova em 06/01/2027. Nada gasto (pesquisa de trend não feita para não gastar à toa); usuário avisado de novo para recarregar ou conectar outra conta.
+- Próximo final continua: NÃO usar um número, frase de impacto nem completar a frase.
